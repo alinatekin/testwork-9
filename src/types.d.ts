@@ -13,7 +13,7 @@ export interface ApiCategoriesList {
 
 export interface TransactionMutation {
     category: string;
-    amount: number;
+    amount: number | string;
     createdAt: string;
 }
 

@@ -2,6 +2,7 @@ import { Container, Typography } from "@mui/material";
 import { Route, Routes } from "react-router-dom";
 import AppToolbar from "./components/AppToolbar/AppToolbar";
 import Categories from "./containers/Categories/Categories";
+import Home from "./containers/Home/Home";
 
 const App = () => {
 
@@ -13,7 +14,7 @@ const App = () => {
         <main>
           <Container maxWidth="lg">
             <Routes>
-              <Route path="/" element={<Typography variant="h4">Home (Transactions)</Typography>}/>
+              <Route path="/" element={<Home />}/>
               <Route path="/categories" element={<Categories/>}/>
               <Route path="*" element={<Typography variant="h4">Not found</Typography>}/>
             </Routes>
