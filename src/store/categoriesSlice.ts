@@ -1,5 +1,5 @@
 import axiosApi from "../axiosApi.ts";
-import type {ApiCategoriesList, Category, CategoryMutation} from "../types";
+import type {ApiCategoriesList, ApiTransactionsList, Category, CategoryMutation} from "../types";
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import type {RootState} from "../app/store.ts";
 
@@ -57,8 +57,21 @@ export const updateCategory = createAsyncThunk<void, UpdateCategoryParams>(
 
 export const deleteCategory = createAsyncThunk<void, string>(
     'categories/delete',
-    async (id) => {
-        await axiosApi.delete(`/categories/${id}.json`);
+    async (categoryId) => {
+        const response = await axiosApi.get<ApiTransactionsList | null>('/transactions.json');
+        const transactions = response.data;
+
+        if (transactions) {
+            const promises = Object.keys(transactions).map(async (transactionId) => {
+                if (transactions[transactionId].category === categoryId) {
+                    await axiosApi.delete(`/transactions/${transactionId}.json`);
+                }
+            });
+
+            await Promise.all(promises);
+        }
+
+        await axiosApi.delete(`/categories/${categoryId}.json`);
     }
 );
 
