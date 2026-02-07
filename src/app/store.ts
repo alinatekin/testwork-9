@@ -1,8 +1,9 @@
 import {configureStore} from "@reduxjs/toolkit";
+import {categoriesReducer} from "../store/categoriesSlice.ts";
 
 export const store = configureStore({
     reducer: {
-
+        categories: categoriesReducer,
     },
 });
 
